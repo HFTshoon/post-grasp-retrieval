@@ -1,0 +1,82 @@
+{
+    "key": [
+        "01",
+        "02"
+    ],
+    "01": {
+        "scene_usd": "scenes/01_base.usda",
+        "dataset_root": "dataset/01_robot",
+        "object_x_min": 0.3,
+        "object_x_max": 0.5,
+        "object_y_min": -0.2,
+        "object_y_max": 0.2,
+        "object_rz_jitter_deg": 30.0,
+        "z_min": 0.0,
+        "z_max": 0.3,
+        "additional_spawn_xy_min_radius": 0.07,
+        "additional_spawn_xy_max_radius": 0.15,
+        "additional_spawn_z_min": 0.10,
+        "additional_spawn_z_max": 0.25
+    },
+    "02": {
+        "scene_usd": "scenes/01_base.usda",
+        "dataset_root": "dataset/02_robot",
+        "object_layout": "circular_ring",
+        "object_x_min": 0.38,
+        "object_x_max": 0.42,
+        "object_y_min": -0.02,
+        "object_y_max": 0.02,
+        "object_rz_jitter_deg": 30.0,
+        "z_min": 0.0,
+        "z_max": 0.3,
+        "additional_spawn_xy_min_radius": 0.07,
+        "additional_spawn_xy_max_radius": 0.15,
+        "additional_spawn_z_min": 0.10,
+        "additional_spawn_z_max": 0.25,
+        "additional_objects": 10,
+        "ring_radius_m": 0.2,
+        "ring_radius_jitter_m": 0.003,
+        "ring_angle_offset_deg": 0.0,
+        "ring_angle_jitter_deg": 1.5,
+        "ring_spawn_z_lift_m": 0.03,
+        "ring_align_yaw_to_center": false,
+        "ring_random_yaw_deg": 180.0,
+        "ring_laydown_object_keys": [
+            "002",
+            "005",
+            "007",
+            "040"
+        ],
+        "ring_laydown_rpy_offset_deg": [
+            0.0,
+            90.0,
+            0.0
+        ],
+        "ring_laydown_spawn_z_lift_m": 0.06,
+        "glass_random_count": 3,
+        "glass_material_color": [
+            0.55,
+            0.85,
+            1.0
+        ],
+        "glass_material_ior": 1.45,
+        "glass_material_depth": 0.35,
+        "glass_material_thin_walled": true,
+        "ring_preferred_object_keys": [
+            "024",
+            "025",
+            "019",
+            "021",
+            "002",
+            "005",
+            "007",
+            "010",
+            "006",
+            "040",
+            "003",
+            "004",
+            "008",
+            "011"
+        ]
+    }
+}

@@ -1,0 +1,17 @@
+# Build context for docker/Dockerfile is the repo root, but only curobo and
+# the docker/ folder are needed. Everything else (dataset, experiment, ...)
+# is mounted at runtime.
+*
+!docker/
+!curobo/
+curobo/.git
+curobo/images
+curobo/benchmark
+curobo/tests
+curobo/examples
+curobo/docker
+curobo/**/__pycache__
+curobo/**/*.so
+curobo/build
+curobo/*.egg-info
+curobo/src/*.egg-info

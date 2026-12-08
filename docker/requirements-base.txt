@@ -1,0 +1,48 @@
+# Packages of the base image (docker/Dockerfile.base), installed into Isaac
+# Sim's kit python (3.11) on top of nvcr.io/nvidia/isaac-sim:5.1.0.
+#
+# They are what `pip install -e ".[isaacsim]"` of curobo v0.7.8 adds to Isaac
+# Sim 5.1.0: curobo's build tools, its runtime dependencies and their
+# dependencies that Isaac Sim does not already ship in its pip_prebundle dirs.
+# Versions are frozen from the environment the experiments ran in.
+#
+# This list is a CLOSED set: docker/Dockerfile.base installs it with --no-deps.
+# Packages that docker/Dockerfile adds afterwards are in docker/requirements.txt.
+
+# build tools
+ninja==1.13.0
+packaging==26.2
+setuptools==75.8.0
+tomli==2.4.1
+wheel==0.47.0
+
+# curobo runtime dependencies
+importlib_resources==7.1.0
+numpy-quaternion==2024.0.13
+pybind11==3.0.4
+scikit-image==0.26.0
+tqdm==4.67.3
+warp-lang==1.13.0
+yourdfpy==0.0.60
+
+# their dependencies
+chardet==7.4.3
+colorlog==6.10.1
+embreex==4.4.0
+httpcore==1.0.9
+httpx==0.28.1
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+lazy-loader==0.5
+manifold3d==3.4.1
+mapbox_earcut==2.0.0
+pycollada==0.9.3
+referencing==0.37.0
+rpds-py==0.30.0
+shapely==2.1.2
+svg.path==7.0
+tifffile==2026.3.3
+triton==3.3.0
+vhacdx==0.0.10
+xatlas==0.0.11
+xxhash==3.7.0

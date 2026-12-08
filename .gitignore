@@ -1,0 +1,34 @@
+# ---- Data and results (downloaded separately, see README) ----
+# No trailing slash, so a symlink with one of these names is ignored too.
+/dataset
+/experiment
+# YCB collision meshes
+/obj
+
+# ---- Third-party ----
+# cuRobo checkout used by docker/build.sh
+/curobo
+
+# ---- Secrets ----
+.env
+.env.*
+!.env.example
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.nbc
+*.nbi
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# ---- Editors, OS, tools ----
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+.claude/
+.codex/
+.superpowers/

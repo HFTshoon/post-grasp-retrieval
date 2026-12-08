@@ -1,0 +1,60 @@
+# syntax=docker/dockerfile:1
+#
+# Base image of docker/Dockerfile:
+#
+#   nvcr.io/nvidia/isaac-sim:5.1.0
+#   + build tools and the CUDA 12.8 compiler   (curobo compiles CUDA kernels when it is installed)
+#   + docker/requirements-base.txt             (curobo's dependencies that Isaac Sim does not ship)
+#
+# Build with docker/build_base.sh, or from the repo root:
+#   docker build -f docker/Dockerfile.base -t isaac-sim-curobo:latest docker
+#
+# curobo itself and the project's extra packages are installed by docker/Dockerfile.
+
+ARG ISAAC_SIM_IMAGE=nvcr.io/nvidia/isaac-sim:5.1.0
+FROM ${ISAAC_SIM_IMAGE}
+
+USER root
+
+# ---- build tools -----------------------------------------------------------
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        wget \
+        ca-certificates \
+        gnupg \
+        git \
+        git-lfs \
+        build-essential \
+        cmake \
+        ninja-build \
+        python3-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# ---- CUDA 12.8 compiler and development libraries ---------------------------
+# Isaac Sim 5.1 ships torch 2.7.0 built for CUDA 12.8, but no CUDA toolkit.
+# The packages come from NVIDIA's apt repository for Ubuntu 24.04 and install
+# to /usr/local/cuda-12.8, with /usr/local/cuda pointing to it.
+RUN wget -q -O /tmp/cuda-keyring.deb \
+        https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-keyring_1.1-1_all.deb \
+    && dpkg -i /tmp/cuda-keyring.deb \
+    && rm /tmp/cuda-keyring.deb \
+    && apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        cuda-nvcc-12-8 \
+        cuda-cudart-dev-12-8 \
+        cuda-cccl-12-8 \
+        cuda-libraries-dev-12-8 \
+    && rm -rf /var/lib/apt/lists/*
+
+USER isaac-sim
+WORKDIR /isaac-sim
+
+# ---- curobo's python dependencies (kit python 3.11) -------------------------
+# requirements-base.txt is a closed, fully pinned set, so it is installed with
+# --no-deps: the remaining dependencies (torch, numpy, scipy, trimesh,
+# networkx, ...) are the copies Isaac Sim ships in its pip_prebundle dirs.
+# Use the bare kit interpreter, NOT python.sh: python.sh adds those dirs to
+# PYTHONPATH and pip would then try to replace the copies in them.
+COPY --chown=isaac-sim:isaac-sim requirements-base.txt /isaac-sim/docker-requirements-base.txt
+RUN /isaac-sim/kit/python/bin/python3 -m pip install --no-cache-dir --no-deps \
+        -r /isaac-sim/docker-requirements-base.txt

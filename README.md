@@ -82,13 +82,12 @@ Download and extract into the repository root:
 | --- | --- | --- |
 | `dataset/01_robot/` | the 30 scenes | |
 | `obj/` | YCB collision meshes, read only by the complete-geometry ablation (`scripts/add_ours_ap_geoperfect.sh`) | |
-| `experiment/` | raw results of the paper (optional) | |
 
 ```bash
 chmod -R a+rwX dataset  # after extracting: step 2 below writes into every scene folder as the container user
 ```
 
-`dataset/`, `obj/` and `experiment/` are git-ignored. JSON files in the data record absolute paths of the machine that produced them (`/isaac-sim/ral2026/...`); the code does not depend on them.
+`dataset/` and `obj/` are git-ignored, and so is `experiment/`, the folder the retrieval runs write their results to. JSON files in the data record absolute paths of the machine that produced them (`/isaac-sim/ral2026/...`); the code does not depend on them.
 
 ### VLM access
 
@@ -142,7 +141,7 @@ python3 eval_experiment_final.py
 
 Prints the tables and writes `experiment/eval_final.json`. Per scene it uses the first trial of the nominal-grasp run and all 8 trials of the jittered run (30 scenes x 9 trials). Trials in which the predefined grasp could not be established are excluded. Reported per group: execution success rate, number of affected objects, and the mean translation / rotation change of the surrounding objects.
 
-The script tabulates the result groups of the paper's tables and skips the ones without results. Groups outside those tables (the pre-rendered-view variants `ours` / `ours_vlm`, and `ours_ap_geoperfect`) are written to `experiment/` but not listed; add their (nominal, jittered) pair to `_all_base_methods_with_jit()` to include them. The script also knows the group names of the paper's baselines, so the downloaded raw results give the full tables; the easy / hard scene split is derived from the heuristic baseline's results and appears only when they are present.
+The script tabulates the proposed method and its ablations in the order of the paper's tables and skips groups without results. Groups outside those tables (the pre-rendered-view variants `ours` / `ours_vlm`, and `ours_ap_geoperfect`) are written to `experiment/` but not listed; add their (nominal, jittered) pair to `_all_base_methods_with_jit()` to include them.
 
 ### Ablations
 
